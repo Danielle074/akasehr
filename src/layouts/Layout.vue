@@ -99,67 +99,183 @@
       <router-view />
     </main>
 
-    <!-- Footer -->
+    <!-- Footer Premium -->
     <footer class="relative w-full overflow-hidden">
       <div 
-        class="relative w-full min-h-[400px] sm:min-h-[450px] lg:min-h-[500px] bg-cover bg-center bg-no-repeat"
+        class="relative w-full bg-cover bg-center bg-no-repeat"
         :style="{ backgroundImage: `url(${footerImage})` }"
       >
-        <div class="absolute inset-0 bg-black/40" />
-        
-        <div class="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 lg:gap-12 text-white">
+        <!-- Overlays pour profondeur -->
+        <div class="absolute inset-0 bg-gradient-to-br from-black/90 via-black/75 to-amber-950/80" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/40" />
+
+        <!-- Halos dorés décoratifs -->
+        <div class="absolute -top-32 left-1/4 w-96 h-96 bg-amber-500/20 rounded-full blur-3xl pointer-events-none" />
+        <div class="absolute -bottom-32 right-1/4 w-96 h-96 bg-amber-400/10 rounded-full blur-3xl pointer-events-none" />
+
+        <!-- Ligne dorée supérieure -->
+        <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400 to-transparent" />
+
+        <div class="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 lg:pt-24 pb-8">
+
+          <!-- CTA Premium -->
+          <div class="mb-14 sm:mb-16 lg:mb-20 text-center">
+            <p class="text-amber-400 text-xs sm:text-sm tracking-[0.3em] uppercase mb-4 font-light">
+              Donnons vie à votre vision
+            </p>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-light text-white mb-6 leading-tight">
+              Prêt à transformer votre
+              <span class="block text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-400 to-amber-500 font-bold">
+                espace en exception ?
+              </span>
+            </h2>
+            <RouterLink
+              to="/contact"
+              class="group inline-flex items-center gap-3 px-8 py-4 bg-amber-500 hover:bg-amber-600 text-white rounded-full font-medium transition-all duration-300 shadow-lg shadow-amber-500/30 hover:shadow-2xl hover:shadow-amber-500/40 hover:scale-105"
+            >
+              <span>Démarrer un projet</span>
+              <ArrowRight class="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </RouterLink>
+          </div>
+
+          <!-- Grille principale -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 text-white mb-14">
+
+            <!-- Colonne 1 : Logo + description + réseaux -->
             <div class="flex flex-col items-center sm:items-start">
-              <img :src="logo" alt="Cabinet Aka Sehr" class="h-12 sm:h-14 w-auto mb-3 sm:mb-4 brightness-0 invert" />
-              <p class="text-xs sm:text-sm text-white/70 mt-1 sm:mt-2 text-center sm:text-left">Architecture & Immobilier de Luxe</p>
+              <img
+                :src="logo"
+                alt="Cabinet Aka Sehr"
+                class="h-14 sm:h-16 w-auto mb-5 brightness-0 invert transition-transform duration-500 hover:scale-105"
+              />
+              <p class="text-sm text-white/70 leading-relaxed text-center sm:text-left mb-6 max-w-xs">
+                Cabinet d'architecture & d'immobilier de luxe. Nous façonnons des espaces d'exception, porteurs de sens et d'élégance intemporelle.
+              </p>
+              <div class="flex items-center gap-3">
+                <a
+                  v-for="social in socialLinks"
+                  :key="social.name"
+                  :href="social.href"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  :aria-label="social.name"
+                  class="group w-10 h-10 rounded-full bg-white/5 border border-white/15 flex items-center justify-center transition-all duration-300 hover:bg-amber-500 hover:border-amber-500 hover:scale-110 hover:-translate-y-1"
+                >
+                  <component :is="social.icon" class="w-4 h-4 text-white/80 group-hover:text-white transition-colors" />
+                </a>
+              </div>
             </div>
 
+            <!-- Colonne 2 : Navigation -->
             <div class="flex flex-col items-center sm:items-start">
-              <h3 class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-white/60 mb-3 sm:mb-4">Navigation</h3>
-              <ul class="space-y-2 sm:space-y-3 text-center sm:text-left">
+              <h3 class="relative text-sm font-semibold uppercase tracking-wider text-amber-400 mb-5 pb-3">
+                Navigation
+                <span class="absolute bottom-0 left-1/2 sm:left-0 -translate-x-1/2 sm:translate-x-0 w-8 h-[2px] bg-amber-400 rounded-full" />
+              </h3>
+              <ul class="space-y-3 text-center sm:text-left">
                 <li>
-                  <RouterLink 
-                    to="/" 
-                    class="text-white/80 hover:text-white transition-colors duration-300 text-xs sm:text-sm"
+                  <RouterLink
+                    to="/"
+                    class="group inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors duration-300"
                   >
+                    <span class="w-0 h-[1px] bg-amber-400 group-hover:w-4 transition-all duration-300" />
                     Accueil
                   </RouterLink>
                 </li>
                 <li v-for="link in footerLinks" :key="link.to">
-                  <RouterLink 
-                    :to="link.to" 
-                    class="text-white/80 hover:text-white transition-colors duration-300 text-xs sm:text-sm"
+                  <RouterLink
+                    :to="link.to"
+                    class="group inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors duration-300"
                   >
+                    <span class="w-0 h-[1px] bg-amber-400 group-hover:w-4 transition-all duration-300" />
                     {{ link.label }}
                   </RouterLink>
                 </li>
               </ul>
             </div>
 
+            <!-- Colonne 3 : Contact -->
             <div class="flex flex-col items-center sm:items-start">
-              <h3 class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-white/60 mb-3 sm:mb-4">Contact</h3>
-              <ul class="space-y-2 sm:space-y-3 text-center sm:text-left">
-                <li v-for="link in contactLinks" :key="link.to">
-                  <RouterLink 
-                    :to="link.to" 
-                    class="text-white/80 hover:text-white transition-colors duration-300 text-xs sm:text-sm"
+              <h3 class="relative text-sm font-semibold uppercase tracking-wider text-amber-400 mb-5 pb-3">
+                Contact
+                <span class="absolute bottom-0 left-1/2 sm:left-0 -translate-x-1/2 sm:translate-x-0 w-8 h-[2px] bg-amber-400 rounded-full" />
+              </h3>
+              <ul class="space-y-3 text-center sm:text-left">
+                <li>
+                  <RouterLink
+                    to="/contact"
+                    class="group inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors duration-300"
                   >
-                    {{ link.label }}
+                    <span class="w-0 h-[1px] bg-amber-400 group-hover:w-4 transition-all duration-300" />
+                    Nous contacter
                   </RouterLink>
+                </li>
+                <li>
+                  <a
+                    href="tel:+22500000000"
+                    class="group inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors duration-300"
+                  >
+                    <span class="w-0 h-[1px] bg-amber-400 group-hover:w-4 transition-all duration-300" />
+                    +225 XX XX XX XX
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="mailto:contact@akasehr.com"
+                    class="group inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors duration-300"
+                  >
+                    <span class="w-0 h-[1px] bg-amber-400 group-hover:w-4 transition-all duration-300" />
+                    contact@akasehr.com
+                  </a>
+                </li>
+                <li>
+                  <RouterLink
+                    to="/login"
+                    class="group inline-flex items-center gap-2 text-sm text-white/70 hover:text-white transition-colors duration-300"
+                  >
+                    <span class="w-0 h-[1px] bg-amber-400 group-hover:w-4 transition-all duration-300" />
+                    Administration
+                  </RouterLink>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Colonne 4 : Horaires -->
+            <div class="flex flex-col items-center sm:items-start">
+              <h3 class="relative text-sm font-semibold uppercase tracking-wider text-amber-400 mb-5 pb-3">
+                Horaires
+                <span class="absolute bottom-0 left-1/2 sm:left-0 -translate-x-1/2 sm:translate-x-0 w-8 h-[2px] bg-amber-400 rounded-full" />
+              </h3>
+              <ul class="space-y-3 text-sm text-white/70 text-center sm:text-left">
+                <li class="flex items-center gap-2 justify-center sm:justify-start">
+                  <Clock class="w-4 h-4 text-amber-400 shrink-0" />
+                  Lun – Ven : 8h – 18h
+                </li>
+                <li class="flex items-center gap-2 justify-center sm:justify-start">
+                  <Clock class="w-4 h-4 text-amber-400 shrink-0" />
+                  Sam : 9h – 13h
+                </li>
+                <li class="flex items-center gap-2 justify-center sm:justify-start">
+                  <MapPin class="w-4 h-4 text-amber-400 shrink-0" />
+                  Abidjan, Côte d'Ivoire
                 </li>
               </ul>
             </div>
           </div>
 
-          <div class="border-t border-white/10 mt-8 sm:mt-10 lg:mt-12 pt-6 sm:pt-8">
-            <div class="flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4">
-              <p class="text-white/60 text-xs sm:text-sm text-center sm:text-left">
-                &copy; 2026 Tous droits réservés.
-              </p>
-              <p class="text-white/40 text-[10px] sm:text-xs text-center sm:text-right">
-                Architecture & Immobilier de Luxe
-              </p>
-            </div>
+          <!-- Séparateur doré -->
+          <div class="relative h-px w-full bg-gradient-to-r from-transparent via-amber-500/40 to-transparent mb-6" />
+
+          <!-- Bas de footer -->
+          <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p class="text-white/50 text-xs sm:text-sm text-center sm:text-left">
+              &copy; {{ currentYear }} Cabinet Aka Sehr Architecte. Tous droits réservés.
+            </p>
+            <p class="flex items-center gap-2 text-white/40 text-[10px] sm:text-xs text-center sm:text-right">
+              <span>Architecture & Immobilier de Luxe</span>
+              <span class="w-1 h-1 rounded-full bg-amber-400/60" />
+              <span>Conçu avec passion</span>
+            </p>
           </div>
         </div>
       </div>
@@ -171,7 +287,7 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
 import { Sheet, SheetContent } from '@/components/ui/sheet'
-import { Menu, X } from 'lucide-vue-next'
+import { Menu, X, ArrowRight, Clock, MapPin, Facebook, Instagram, Linkedin } from 'lucide-vue-next'
 
 // ✅ IMPORT DES IMAGES
 import logo from '@/assets/images/logoakasehrsansfond.png'
@@ -206,6 +322,16 @@ const contactLinks = [
   { label: 'Contact', to: '/contact' },
   { label: 'Administration', to: '/login' },
 ]
+
+// Réseaux sociaux
+const socialLinks = [
+  { name: 'Facebook', href: 'https://facebook.com', icon: Facebook },
+  { name: 'Instagram', href: 'https://instagram.com', icon: Instagram },
+  { name: 'LinkedIn', href: 'https://linkedin.com', icon: Linkedin },
+]
+
+// Année dynamique
+const currentYear = new Date().getFullYear()
 
 // Gestion du scroll
 const handleScroll = () => {
