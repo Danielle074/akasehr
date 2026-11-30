@@ -318,11 +318,6 @@ const footerLinks = [
   { label: 'Projets résidentiels', to: '/residential-projects' },
 ]
 
-const contactLinks = [
-  { label: 'Contact', to: '/contact' },
-  { label: 'Administration', to: '/login' },
-]
-
 // Réseaux sociaux
 const socialLinks = [
   { name: 'Facebook', href: 'https://facebook.com', icon: Facebook },
